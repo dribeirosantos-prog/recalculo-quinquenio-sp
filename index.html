@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18440583660');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recálculo de quinquênio | D. Ribeiro Santos Advocacia</title>
-<meta name="description" content="Servidor público do Estado de São Paulo: entenda o recálculo do quinquênio e envie seu holerite para análise pelo WhatsApp.">
+<meta name="description" content="Servidor público do Estado de São Paulo: entenda o recálculo do quinquênio e fale com o advogado pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.gstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
 <style>
@@ -33,21 +33,39 @@ ol,ul{padding-left:22px;max-width:66ch}
 li{margin:9px 0}
 details{border-top:1px solid #d5dceb;padding:15px 0;max-width:760px}
 summary{font-weight:700;cursor:pointer}
+form{max-width:520px;margin-top:24px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+select,input{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8b97ae;border-radius:10px;padding:12px 14px}
+select:focus-visible,input:focus-visible{outline:3px solid #c9a14a;outline-offset:2px}
+button.btn{border:0;font-family:inherit;cursor:pointer;margin-top:24px}
 footer{background:#0b1b36;color:#c5d0e4;padding:36px 0;font-size:14px}
-@media(max-width:640px){.hero{padding:42px 0}.hero .btn{display:block;text-align:center}header .btn{display:none}}
+@media(max-width:640px){.hero{padding:42px 0}.hero .btn{display:block;text-align:center}header .btn{display:none}button.btn{width:100%;padding:17px 16px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="logo" href="#"><b>D. Ribeiro Santos</b><small>— ADVOCACIA —</small></a>
-<a class="btn wa" href="https://wa.me/5511925512999">Enviar holerite</a>
+<a class="btn wa" href="https://wa.me/5511925512999">Falar com o advogado</a>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
 <h1>Seu quinquênio foi calculado sobre a base correta?</h1>
-<p class="lead">Servidor do Estado de São Paulo, ativo ou aposentado: envie o holerite e saiba se há verbas permanentes fora do cálculo.</p>
-<a class="btn wa" href="https://wa.me/5511925512999">Enviar holerite pelo WhatsApp</a>
-<p class="small">Foto ou PDF. O holerite mais recente já permite começar.</p>
+<p class="lead">Servidor do Estado de São Paulo, ativo ou aposentado: fale com o advogado e saiba se há verbas permanentes fora do cálculo.</p>
+<a class="btn wa" href="https://wa.me/5511925512999">Falar com o advogado no WhatsApp</a>
+<p class="small">Tire sua dúvida primeiro. O holerite pode ser enviado depois.</p>
+</div></section>
+<section class="soft" id="caso"><div class="wrap">
+<h2>Prefere adiantar o seu caso?</h2>
+<p>Três respostas rápidas, todas opcionais. O resumo já vai pronto na mensagem do WhatsApp.</p>
+<form id="resumo">
+<label for="situacao">Sua situação</label>
+<select id="situacao"><option value="">Selecione</option><option>Na ativa</option><option>Aposentado(a)</option><option>Pensionista</option></select>
+<label for="orgao">Cargo ou órgão</label>
+<input id="orgao" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: professora, Secretaria da Educação">
+<label for="preciso">O que você precisa</label>
+<select id="preciso"><option value="">Selecione</option><option>Conferir se o cálculo está correto</option><option>Cobrar valores atrasados</option><option>Analisar a sexta-parte</option><option>Outra dúvida</option></select>
+<button class="btn" type="submit">Enviar resumo pelo WhatsApp</button>
+</form>
 </div></section>
 <section id="analise"><div class="wrap">
 <h2>O que é analisado</h2>
@@ -57,7 +75,7 @@ footer{background:#0b1b36;color:#c5d0e4;padding:36px 0;font-size:14px}
 <section class="soft" id="como-funciona"><div class="wrap">
 <h2>Como funciona</h2>
 <ol>
-<li><b>Envie o holerite.</b> Se tiver, mande também os dos últimos 5 anos.</li>
+<li><b>Conte o que precisa.</b> Depois, envie o holerite mais recente. Se tiver, mande também os dos últimos 5 anos.</li>
 <li><b>O advogado confere as verbas.</b> São verificados o quinquênio pago e a base usada.</li>
 <li><b>Você recebe um retorno.</b> Se houver fundamento, explicamos as opções e os documentos necessários.</li>
 </ol>
@@ -81,14 +99,25 @@ footer{background:#0b1b36;color:#c5d0e4;padding:36px 0;font-size:14px}
 <p>Conteúdo informativo. Não há garantia de resultado. Este site não pertence ao Governo do Estado nem a órgão público.</p>
 </div></footer>
 <script>
-document.querySelectorAll('a.wa').forEach(function(a){
-a.href='https://wa.me/5511925512999?text='+encodeURIComponent('Olá, Dr. Douglas! Sou servidor(a) do Estado de São Paulo e quero enviar meu holerite para análise do quinquênio.');
-a.addEventListener('click',function(e){
-e.preventDefault();
-var done=false;function go(){if(done)return;done=true;window.location.href=a.href;}
+var ZAP='https://wa.me/5511925512999?text=';
+var INICIO='Olá, Dr. Douglas! Vim pelo anúncio do quinquênio. (Ref. QQ02)\n';
+function abrir(url){
+var done=false;function go(){if(done)return;done=true;window.location.href=url;}
 try{gtag('event','conversion',{'send_to':'AW-18440583660/830aCICWu80dEOzzk9lE','event_callback':go});}catch(x){}
 setTimeout(go,700);
+}
+document.querySelectorAll('a.wa').forEach(function(a){
+a.href=ZAP+encodeURIComponent(INICIO+'Sou servidor(a) do Estado de São Paulo e quero saber se meu quinquênio está correto.\nPreciso de: ');
+a.addEventListener('click',function(e){e.preventDefault();abrir(a.href);});
 });
+document.getElementById('resumo').addEventListener('submit',function(e){
+e.preventDefault();
+function val(id){return document.getElementById(id).value.trim();}
+var m=INICIO+'Sou servidor(a) do Estado de São Paulo.\n';
+if(val('situacao'))m+='Situação: '+val('situacao')+'\n';
+if(val('orgao'))m+='Cargo/órgão: '+val('orgao')+'\n';
+m+='Preciso de: '+val('preciso');
+abrir(ZAP+encodeURIComponent(m));
 });
 </script>
 </body>
